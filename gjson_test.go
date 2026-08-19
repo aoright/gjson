@@ -2758,3 +2758,23 @@ func TestIter(t *testing.T) {
 	}
 
 }
+
+func TestIterArray(t *testing.T) {
+	json := `["alpha","beta","gamma"]`
+	expected := []string{"alpha", "beta", "gamma"}
+
+	idx := 0
+	for key, value := range Parse(json).All() {
+		assert(t, key.Int() == int64(idx))
+		assert(t, value.String() == expected[idx])
+		idx++
+	}
+	assert(t, idx == 3)
+
+	idx = 0
+	for value := range Parse(json).Values() {
+		assert(t, value.String() == expected[idx])
+		idx++
+	}
+	assert(t, idx == 3)
+}
