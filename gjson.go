@@ -106,7 +106,7 @@ func (t Result) String() string {
 	}
 }
 
-// Bool returns an boolean representation.
+// Bool returns a boolean representation.
 func (t Result) Bool() bool {
 	switch t.Type {
 	default:
@@ -173,7 +173,7 @@ func (t Result) Uint() uint64 {
 	}
 }
 
-// Float returns an float64 representation.
+// Float returns a float64 representation.
 func (t Result) Float() float64 {
 	switch t.Type {
 	default:
