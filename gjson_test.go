@@ -403,6 +403,14 @@ func TestTypes(t *testing.T) {
 	assert(t, (Result{Type: True}).Float() == 1)
 	assert(t, (Result{Type: False}).Float() == 0)
 	assert(t, (Result{Type: Number, Num: 1}).Float() == 1)
+
+	// value
+	assert(t, (Result{Type: 100}).Value() == nil)
+	assert(t, (Result{Type: Null}).Value() == nil)
+	assert(t, (Result{Type: True}).Value() == true)
+	assert(t, (Result{Type: False}).Value() == false)
+	assert(t, (Result{Type: String, Str: "hello"}).Value() == "hello")
+	assert(t, (Result{Type: Number, Num: 42}).Value() == float64(42))
 }
 func TestForEach(t *testing.T) {
 	Result{}.ForEach(nil)
