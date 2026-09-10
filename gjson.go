@@ -107,7 +107,7 @@ func (t Result) String() string {
 	}
 }
 
-// Bool returns an boolean representation.
+// Bool returns a boolean representation.
 func (t Result) Bool() bool {
 	switch t.Type {
 	default:
@@ -206,7 +206,7 @@ func (t Result) Uint() uint64 {
 	}
 }
 
-// Float returns an float64 representation.
+// Float returns a float64 representation.
 func (t Result) Float() float64 {
 	switch t.Type {
 	default:
@@ -2272,12 +2272,12 @@ func Get(json, path string) Result {
 }
 
 // GetBytes searches json for the specified path.
-// If working with bytes, this method preferred over Get(string(data), path)
+// If working with bytes, this method is preferred over Get(string(data), path)
 func GetBytes(json []byte, path string) Result {
 	return getBytes(json, path)
 }
 
-// runeit returns the rune from the the \uXXXX
+// runeit returns the rune from the \uXXXX
 func runeit(json string) rune {
 	n, _ := strconv.ParseUint(json[:4], 16, 64)
 	return rune(n)
@@ -2786,12 +2786,12 @@ func Valid(json string) bool {
 
 // ValidBytes returns true if the input is valid json.
 //
-//	if !gjson.Valid(json) {
+//	if !gjson.ValidBytes(json) {
 //		return errors.New("invalid json")
 //	}
-//	value := gjson.Get(json, "name.last")
+//	value := gjson.GetBytes(json, "name.last")
 //
-// If working with bytes, this method preferred over ValidBytes(string(data))
+// If working with bytes, this method is preferred over Valid(string(data))
 func ValidBytes(json []byte) bool {
 	_, ok := validpayload(json, 0)
 	return ok
@@ -2982,7 +2982,7 @@ func init() {
 
 // AddModifier binds a custom modifier command to the GJSON syntax.
 // This operation is not thread safe and should be executed prior to
-// using all other gjson function.
+// using all other gjson functions.
 func AddModifier(name string, fn func(json, arg string) string) {
 	modifiers[name] = fn
 }

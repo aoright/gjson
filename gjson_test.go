@@ -2829,3 +2829,15 @@ func TestIntOverflow(t *testing.T) {
 	assert(t, Parse(`"-9223372036854775809.1"`).Int() == -9223372036854775808)
 	assert(t, Parse(`"-9223372036854775809.1"`).Int() == -9223372036854775808)
 }
+
+func TestModifierExists(t *testing.T) {
+	assert(t, ModifierExists("pretty", nil))
+	assert(t, ModifierExists("ugly", nil))
+	assert(t, !ModifierExists("nonexistent_custom_modifier", nil))
+
+	AddModifier("custom_test_mod", func(json, arg string) string {
+		return json
+	})
+	assert(t, ModifierExists("custom_test_mod", nil))
+}
+
